@@ -19,6 +19,11 @@ const photoInfo = `<?xml version="1.0" encoding="utf-8" ?>
     <editability cancomment="1" canaddmeta="1" />
     <publiceditability cancomment="1" canaddmeta="0" />
     <usage candownload="1" canblog="1" canprint="1" canshare="1" />
+    <location latitude="47.620422" longitude="-122.349358" accuracy="16" context="0" place_id="uiZgkRVTVrMaF2cP" woeid="2490383">
+      <locality place_id="uiZgkRVTVrMaF2cP" woeid="2490383">Seattle</locality>
+      <region place_id="hCca8XSYA7nn" woeid="2347606">Washington</region>
+      <country place_id="nz.gsghTUb4c2WAecA" woeid="23424977">United States</country>
+    </location>
     <comments>0</comments>
     <notes />
     <people haspeople="0" />
@@ -70,6 +75,18 @@ func TestDeleteKo(t *testing.T) {
 	_, ok := err.(*flickErr.Error)
 	flickr.Expect(t, ok, true)
 	flickr.Expect(t, resp.HasErrors(), true)
+}
+
+func TestGetInfoLocation(t *testing.T) {
+	fclient := flickr.GetTestClient()
+	server, client := flickr.FlickrMock(200, photoInfo, "")
+	defer server.Close()
+	fclient.HTTPClient = client
+	resp, err := GetInfo(fclient, "123", "")
+	flickr.Expect(t, err, nil)
+	flickr.Expect(t, resp.Photo.Location.Latitude, "47.620422")
+	flickr.Expect(t, resp.Photo.Location.Longitude, "-122.349358")
+	flickr.Expect(t, resp.Photo.Location.Accuracy, "16")
 }
 
 func TestGetTags(t *testing.T) {

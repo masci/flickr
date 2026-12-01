@@ -11,6 +11,9 @@ type Photo struct {
 	DateUpload     string `xml:"dateupload,attr"`
 	Description    string `xml:"description"`
 	Geo            string `xml:"geo,attr"`
+	Latitude       string `xml:"latitude,attr"`  // geo extra; "0" when not geotagged
+	Longitude      string `xml:"longitude,attr"` // geo extra
+	Accuracy       string `xml:"accuracy,attr"`  // geo extra, 1 (world) to 16 (street)
 	IconServer     string `xml:"iconserver,attr"`
 	Id             string `xml:"id,attr"`
 	IsFamily       bool   `xml:"isfamily,attr"`
