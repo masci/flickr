@@ -55,6 +55,11 @@ type PhotoInfo struct {
 		CanPrint    string `xml:"canprint,attr"`
 		CanShare    string `xml:"canshare,attr"`
 	} `xml:"usage"`
+	Location struct {
+		Latitude  string `xml:"latitude,attr"`
+		Longitude string `xml:"longitude,attr"`
+		Accuracy  string `xml:"accuracy,attr"`
+	} `xml:"location"`
 	Comments int   `xml:"comments"`
 	Tags     []Tag `xml:"tags>tag"`
 	// Notes XXX: not handled yet

@@ -91,7 +91,7 @@ func TestGetPhotosExtras(t *testing.T) {
 				datetaken="2023-04-23 18:54:13" datetakengranularity="0" datetakenunknown="0"
 				ownername="Testy McTestFace" iconserver="65535" iconfarm="66" views="0" tags="unittesttags"
 				machine_tags="unittestmachinetags" geo="unittestgeo" originalsecret="redactedoriginalsecret" originalformat="jpg"
-				latitude="0" longitude="0" accuracy="0" context="0" media="photo" media_status="ready"
+				latitude="40.015" longitude="-105.270556" accuracy="16" context="0" media="photo" media_status="ready"
 				url_sq="https://live.staticflickr.com/65535/52840975319_16de78c2d0_s.jpg" height_sq="75"
 				width_sq="75" url_t="https://live.staticflickr.com/65535/52840975319_16de78c2d0_t.jpg"
 				height_t="75" width_t="100"
@@ -131,6 +131,9 @@ func TestGetPhotosExtras(t *testing.T) {
 		DateUpload:     "1682290477",
 		Description:    "New skeletyl keyboard",
 		Geo:            "unittestgeo",
+		Latitude:       "40.015",
+		Longitude:      "-105.270556",
+		Accuracy:       "16",
 		IconServer:     "65535",
 		Id:             "52840975319",
 		IsFamily:       false,
